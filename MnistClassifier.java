@@ -151,6 +151,7 @@ public class MnistClassifier {
     }
 
     public static void run() {
+        System.out.println("--- Running Multiple Regression ---");
         // Hardcoded paths mimicking the structure in mnist.py
         String trainImgsPath = "data/train-images-idx3-ubyte.gz";
         String trainLblsPath = "data/train-labels-idx1-ubyte.gz";
