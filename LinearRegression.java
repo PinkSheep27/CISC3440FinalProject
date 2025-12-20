@@ -44,7 +44,6 @@ public class LinearRegression {
         return w;
     }
 
-    // This replicates the main() found in multiple_regression.cpp
     public static void run() {
         System.out.println("--- Running Multiple Regression ---");
         Utils.Dataset data = Utils.load_data("pizza_3_vars.txt", true);

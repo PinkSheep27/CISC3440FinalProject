@@ -16,13 +16,11 @@ public class Utils {
         List<Double> yList = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
-            String line = br.readLine(); // Skip header
+            String line = br.readLine();
 
             while ((line = br.readLine()) != null) {
-                // Split by whitespace
                 String[] parts = line.trim().split("\\s+");
-                
-                // Logic from friend's code: determine columns based on filename
+            
                 int columns = 0;
                 if (filename.equals("pizza_3_vars.txt") || filename.equals("police.txt")) {
                     columns = 3;
@@ -40,7 +38,6 @@ public class Utils {
                 }
                 xList.add(row);
                 
-                // The last element is Y
                 yList.add(Double.parseDouble(parts[columns]));
             }
         } catch (IOException e) {

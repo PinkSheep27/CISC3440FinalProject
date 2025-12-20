@@ -20,7 +20,7 @@ public class LogisticRegression {
         double total_loss = 0.0;
         for (int i = 0; i < X.length; ++i) {
             double y_hat = forward_lr(X[i], w);
-            // Protect against log(0)
+
             y_hat = Math.max(1e-15, Math.min(1 - 1e-15, y_hat));
             total_loss += Y[i] * Math.log(y_hat) + (1 - Y[i]) * Math.log(1 - y_hat);
         }
@@ -40,7 +40,7 @@ public class LogisticRegression {
     }
 
     public static double[] train_lr(double[][] X, double[] Y, int iterations, double lr) {
-        double[] w = new double[X[0].length]; // Init to 0.0
+        double[] w = new double[X[0].length];
         
         for (int i = 0; i < iterations; ++i) {
             if (i % 1000 == 0) {
@@ -66,7 +66,6 @@ public class LogisticRegression {
         System.out.printf("\nSuccess: %.0f/%d (%.6f%%)%n", correct_results, X.length, success_percent);
     }
 
-    // This replicates the main() found in logistic_regression.cpp
     public static void run() {
         System.out.println("\n--- Running Logistic Regression ---");
         Utils.Dataset data = Utils.load_data("police.txt", true);
